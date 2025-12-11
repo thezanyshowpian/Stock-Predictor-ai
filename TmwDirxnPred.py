@@ -8,7 +8,7 @@ from sklearn.metrics import precision_score
 def RSI(df):
     change = df['Close'].diff()
     gain = change.clip(lower=0)
-    loss = change.clip(upper=0)
+    loss = change.clip(upper=0).abs()
     avg_gain = gain.ewm(alpha=1/14,min_periods = 14).mean()
     avg_loss = loss.ewm(alpha=1/14,min_periods = 14).mean()
     rs = avg_gain/avg_loss
